@@ -1,4 +1,5 @@
 import java.util.Scanner;
+import java.util.ArrayList;
 public class BakeryOrderingSystem{
     public static void main(String[] args)
     {
@@ -39,15 +40,57 @@ public class BakeryOrderingSystem{
         {3.50,2.00,
         3.50,2.50,3.00,
         3.50,3.50,3.00};
+        
+        int index = 0;
+        String item = "";
+        double cost = 0;
 
         for(int i=0; i < products.length; i++)
-          System.out.println(products[i] +" £" + prices[i]);
+        {
+          index = i + 1;
+          item = products[i];
+          cost = prices[i];
+
+          System.out.println( index +". "+ item +" £" + cost );
+        }
+
+        placeOrder(scanner, products, prices);
         
 
     }
-    private static void placeOrder(Scanner scanner)
+
+    private static void placeOrder(Scanner scanner, String[] products, double[] prices)
     {
-        // ask what they would like to order 
+        // ask what they would like to order
+        ArrayList<Integer> selectedProducts = new ArrayList<>() ;
+        ArrayList<Integer> selectedQuantities = new ArrayList<>();
+        double total = 0;
+        String response;
+
+        do {
+        System.out.println("What would you like to order? Enter the product number.");
+        int choice = scanner.nextInt();
+        selectedProducts.add(choice);
+        int index = choice -1;
+
+        System.out.println("How much would you like?");
+        int quantity = scanner.nextInt();
+        scanner.nextLine();
+        selectedQuantities.add(quantity);
+        
+       double productCost = prices[index] ;
+
+      double subtotal = productCost * quantity ;
+
+      total += subtotal;
+      System.out.println("Would you like to order anything else?");
+      response = scanner.nextLine();
+     } while(response.equalsIgnoreCase("yes"));
+      
+
+
+
+         
         // calculate total cost 
         // display receipt with total 
     }

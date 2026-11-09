@@ -62,6 +62,7 @@ public class BakeryOrderingSystem{
     private static void placeOrder(Scanner scanner, String[] products, double[] prices)
     {
         // ask what they would like to order
+        // calculate total cost    
         ArrayList<Integer> selectedProducts = new ArrayList<>() ;
         ArrayList<Integer> selectedQuantities = new ArrayList<>();
         double total = 0;
@@ -79,21 +80,36 @@ public class BakeryOrderingSystem{
         selectedQuantities.add(quantity);
         
        double productCost = prices[index] ;
+       double subtotal = productCost * quantity ;
+       total += subtotal;
 
-      double subtotal = productCost * quantity ;
-
-      total += subtotal;
-      System.out.println("Would you like to order anything else?");
-      response = scanner.nextLine();
+       System.out.println("Would you like to order anything else?");
+       response = scanner.nextLine();
      } while(response.equalsIgnoreCase("yes"));
-      
 
+     receipt(products,prices,selectedProducts,selectedQuantities,total);
 
+    } 
+     
+    private static void receipt(String[] products, double[] prices,
+    ArrayList<Integer> selectedProducts, ArrayList<Integer> selectedQuantities,double total )
+     // display receipt with total 
+    {
+      int index;
+      System.out.println("----- T's Bakery Receipt -----");
+      System.out.println(" ");
+      for(int i =0; i < selectedProducts.size(); i++)
+      {
+       index = selectedProducts.get(i) - 1;
+       System.out.println(selectedQuantities.get(i) + " x " + products[index] +  "     " + prices[index]);
+      }
+      System.out.println(" ");
+      System.out.println("Total: £" + total);
+      System.out.println(" ");
+      System.out.println("Thank you for your order!");
 
-         
-        // calculate total cost 
-        // display receipt with total 
     }
+
     private static void stock()
     {
        // once order has been placed minus quantities from stock 

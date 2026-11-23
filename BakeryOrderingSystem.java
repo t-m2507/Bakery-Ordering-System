@@ -18,7 +18,7 @@ public class BakeryOrderingSystem{
     
         System.out.println("Would you like to place an order?");
         String response = scanner.nextLine();
-        while(!response.equalsIgnoreCase("yes") && response.equalsIgnoreCase("no"))
+        while(!response.equalsIgnoreCase("yes") && !response.equalsIgnoreCase("no"))
           { 
             System.out.println("Please enter yes or no");
             response = scanner.nextLine();
@@ -81,18 +81,37 @@ public class BakeryOrderingSystem{
 
         do {
         System.out.println("What would you like to order? Enter the item number.");
+         while (!scanner.hasNextInt()) 
+        {
+          System.out.println("Please enter an integer");
+          scanner.next();
+        }
         int choice = scanner.nextInt();
         while(choice < 1 || choice > 8 )
         {
-          System.out.println("Invalid Product.Enter a number between 1 and 8");
+          System.out.println("Invalid item number.Enter a number between 1 and 8");
+          while (!scanner.hasNextInt()) 
+        {
+          System.out.println("Please enter an integer between 1 and 8");
+          scanner.next();
+        }
           choice = scanner.nextInt();
         }
+
+        
+
         index = choice -1;
         System.out.println("How much would you like?");
+         while (!scanner.hasNextInt()) 
+        {
+          System.out.println("Please enter an integer");
+          scanner.next();
+        }
         int quantity = scanner.nextInt();
         while(quantity <= 0 )
         { 
-         System.out.println("Enter a number bigger then 0.");
+         System.out.println("Please enter a number bigger then 0.");
+        
          quantity = scanner.nextInt();
         }
         scanner.nextLine();
@@ -114,10 +133,10 @@ public class BakeryOrderingSystem{
 
         else
         {
-          System.out.println("Sorry only " + stock[index]+" is available");
+          System.out.println("Sorry there are only " + stock[index]+" available");
           System.out.println("Would you like " + stock[index] + " instead?");
           String answer= scanner.nextLine();
-          while(!answer.equalsIgnoreCase("yes") && answer.equalsIgnoreCase("no"))
+          while(!answer.equalsIgnoreCase("yes") && !answer.equalsIgnoreCase("no"))
           { 
             System.out.println("Please enter yes or no");
             answer = scanner.nextLine();
@@ -136,7 +155,7 @@ public class BakeryOrderingSystem{
 
           System.out.println("Would you like to order anything else?");
           response = scanner.nextLine();
-          while(!response.equalsIgnoreCase("yes") && response.equalsIgnoreCase("no"))
+          while(!response.equalsIgnoreCase("yes") && !response.equalsIgnoreCase("no"))
           { 
             System.out.println("Please enter yes or no");
             response = scanner.nextLine();

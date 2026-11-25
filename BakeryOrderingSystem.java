@@ -1,5 +1,4 @@
 import java.util.Scanner;
-import java.util.ArrayList;
 public class BakeryOrderingSystem{
     public static void main(String[] args)
     {
@@ -15,10 +14,21 @@ public class BakeryOrderingSystem{
 
        
       Scanner scanner = new Scanner(System.in);
+      String response;
       // call different functions 
       // ask if would like to place another order if so return to menu or end program 
-       WelcomeMessage(scanner, products);
-       scanner.close();
+      do{
+      WelcomeMessage(scanner, products);
+      System.out.println("Would you like to serve another customer?");
+      response = scanner.nextLine();
+      while(!response.equalsIgnoreCase("yes") && !response.equalsIgnoreCase("no"))
+          { 
+            System.out.println("Please enter yes or no");
+            response = scanner.nextLine();
+          }
+        } while(response.equalsIgnoreCase("yes"));
+       
+      scanner.close();
        
     }
 
@@ -65,9 +75,7 @@ public class BakeryOrderingSystem{
     {
         // ask what they would like to order
         // calculate total cost    
-        ArrayList<Integer> selectedProducts = new ArrayList<>() ;
-        ArrayList<Integer> selectedQuantities = new ArrayList<>();
-        double total = 0;
+        Order order = new Order();
         String response;
         int index;
 
@@ -79,7 +87,7 @@ public class BakeryOrderingSystem{
           scanner.next();
         }
         int choice = scanner.nextInt();
-        while(choice < 1 || choice > 8 )
+        while(choice < 1 ||choice > products.length )
         {
           System.out.println("Invalid item number.Enter a number between 1 and 8");
           while (!scanner.hasNextInt()) 
@@ -103,6 +111,11 @@ public class BakeryOrderingSystem{
         while(quantity <= 0 )
         { 
          System.out.println("Please enter a number bigger then 0.");
+         while (!scanner.hasNextInt()) 
+        {
+          System.out.println("Please enter an integer");
+          scanner.next();
+        }
         
          quantity = scanner.nextInt();
         }
@@ -112,13 +125,9 @@ public class BakeryOrderingSystem{
         int currentStock = products[index].getStock() ;
         if(stockAvailable == true)
         {
-          selectedProducts.add(choice);
-          selectedQuantities.add(quantity);
-          double productCost = products[index].getPrice()  ;
-          double subtotal = productCost * quantity ;
-          total += subtotal;
-        
+          order.addItem(products[index], quantity);
         }
+
         else if(currentStock == 0)
         {
           System.out.println("Sorry this item is sold out");
@@ -138,12 +147,9 @@ public class BakeryOrderingSystem{
           {
            quantity = currentStock;
            stockAvailable = stock(products,quantity,index);
-           selectedProducts.add(choice);
-           selectedQuantities.add(quantity);
-           double productCost = products[index].getPrice() ;
-           double subtotal = productCost * quantity ;
-           total += subtotal;
+           order.addItem(products[index], quantity);
           }
+
         }
 
           System.out.println("Would you like to order anything else?");
@@ -156,14 +162,14 @@ public class BakeryOrderingSystem{
         
      } while(response.equalsIgnoreCase("yes"));
 
-     if(selectedProducts.isEmpty())
+     if(order.isEmpty())
     {
       System.out.println("Thank you for visting our bakery. Hope to see you next time.");
     }
 
     else
     {
-    receipt(products,selectedProducts,selectedQuantities,total);
+     order.receipt();
     }
     
     } 
@@ -181,33 +187,8 @@ public class BakeryOrderingSystem{
       {
         return false;
       }
-    // once order has been placed minus quantities from stock
-    }
-     
-    private static void receipt(Product[] products,
-    ArrayList<Integer> selectedProducts, ArrayList<Integer> selectedQuantities,double total )
-    {
-    // display receipt with total 
     
-      int index;
-      System.out.println("----- T's Bakery Receipt -----");
-      System.out.println(" ");
-      for(int i =0; i < selectedProducts.size(); i++)
-      {
-       index = selectedProducts.get(i) - 1;
-       int quantity = selectedQuantities.get(i);
-       double price = products[index].getPrice();
-       double subtotal = quantity * price;
-       System.out.println(selectedQuantities.get(i) + " x " + products[index].getName() +  "     " + subtotal);
-      }
-      
-      System.out.println(" ");
-      System.out.println("Total: £" + total);
-      System.out.println(" ");
-      System.out.println("Thank you for your order!");
-    }
-
-    
+    } 
   }
     
     

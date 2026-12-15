@@ -12,14 +12,13 @@ public class BakeryOrderingSystem{
        products[4] = new Product("biscoff brownies",3.00,20 );
        products[5] = new Product("pistachio brownies",3.50,20 );
        products[6] = new Product("kinder brownies",3.50,20 );
-       products[7] = new Product("cinnamonbuns",3.00,20 );
+       products[7] = new Product("cinnamon buns",3.00,20 );
 
       Scanner scanner = new Scanner(System.in);
       String response; 
       // do while loop allows program to serve multiple customers without restarting the program
       do{
-      WelcomeMessage(scanner, products);
-      // User is asked is they would like to serve another customer
+      welcomeMessage(scanner, products);
       System.out.println("Would you like to serve another customer?");
       response = scanner.nextLine();
       // input validation ensures only yes or no answers are accepted
@@ -29,13 +28,14 @@ public class BakeryOrderingSystem{
             response = scanner.nextLine();
           }
         } while(response.equalsIgnoreCase("yes"));
-       // loop continues while user input in yes
-       // this allows bakery ordering process to restart for the next customer
+       // bakery ordering process will restart only when another customer is to be served
+
+      System.out.println("Thank you for using T's Bakery Ordering System.Have a great day!");
       scanner.close();
        
     }
 
-    private static void WelcomeMessage(Scanner scanner, Product[] products)
+    private static void welcomeMessage(Scanner scanner, Product[] products)
     { 
       // Method acts as entry point to the Bakery Ordering System
       // Welcome message displayed and determines user's intentions
@@ -55,20 +55,20 @@ public class BakeryOrderingSystem{
       // if customer enters yes menu method called to display menu 
       {
         System.out.println("Here's the menu");
-        Menu(scanner, products);
+        menu(scanner, products);
       }
          else
       // if customer enters no exit message displayed
       {
-       System.out.println("Thank you for visiting our bakery.");
+       System.out.println("Thank you for visiting T's bakery.");
       }
     }
 
-    private static void Menu(Scanner scanner, Product[] products)
+    private static void menu(Scanner scanner, Product[] products)
     {   // displays all menu items with their prices
       
       int index = 0;
-      // for loop iterates through products array to ouput each item on the menu in the correct format 
+      // for loop iterates through products array to output each item on the menu in the correct format 
        for(int i=0; i < products.length; i++)
         {
           // index variable increments i by one to give each product an item number that begins with 1
@@ -87,19 +87,21 @@ public class BakeryOrderingSystem{
       private static void placeOrder(Scanner scanner, Product[] products)
     {
         // a new order object is instantiated for each customer 
-        // allow both selected products and prices to be stored together
-        // ensures orders for each customer can be handled seprately
+        // allows all selected products and corresponding quantities to be stored together in the same object
+        // ensures orders for each customer can be handled separately
 
         Order order = new Order();
         String response;
         int index;
 
-       // do while loop ensures customer can place an order containing multiple products
+       // do while loop implemented so order process can repeat for multiple items
         do {
         System.out.println("What would you like to order? Enter the item number.");
+        
         // series of while loops used to implement input validation and reject invalid inputs
         // the hasNextInt() method checks whether or not input is an integer before input is retrieved   
         // Prevents an InputMismatchException when non-numeric input is entered 
+        
         while (!scanner.hasNextInt()) 
         {
           System.out.println("Please enter an integer");
@@ -107,7 +109,7 @@ public class BakeryOrderingSystem{
           // next() method consumes invalid input so validation loop can request another input
         }
         int choice = scanner.nextInt();
-        // second validation check ensures selceted item number is within the range of the products array
+        // second validation check ensures selceted item number is within the range item numbers present in the menu
         while(choice < 1 ||choice > products.length)
         {
           System.out.println("Invalid item number.Enter a number between 1 and 8");
@@ -120,11 +122,11 @@ public class BakeryOrderingSystem{
         }
 
         
-        // selected item number is coverted into array index by subtracting one
+        // item number is converted into array index
         // since array indexes start at 0
         index = choice -1;
-        // customer is asked to enter a quantity for the desired product
         System.out.println("How much would you like?");
+        
         // input validation ensure that quantity is an integer 
         // prevents invalid inputs from being processed
          while (!scanner.hasNextInt()) 
@@ -137,7 +139,7 @@ public class BakeryOrderingSystem{
         // prevents user from entering 0 or negative quantities
         while(quantity <= 0 )
         { 
-         System.out.println("Please enter a number bigger then 0.");
+         System.out.println("Please enter a number bigger than 0.");
          while (!scanner.hasNextInt()) 
         {
           System.out.println("Please enter an integer");
@@ -147,12 +149,12 @@ public class BakeryOrderingSystem{
          quantity = scanner.nextInt();
         }
         scanner.nextLine();
-        // stock method called to check if requested quantity can be served to the customer 
-        // this depends on current stock levels 
+
+        // stock call to check if requested quantity is available
         boolean stockAvailable = stock(products,quantity,index);
         int currentStock = products[index].getStock() ;
-        // currentStock can be accessed via the Product class's public getter methods
-        // value of this determines which response is displayed
+        // getter method used to access private stock attribute which will help determine next response
+       
 
         if(stockAvailable == true)
         // if stock is sufficient selected Product and requested quantity will be passed to Order object
@@ -183,20 +185,34 @@ public class BakeryOrderingSystem{
             answer = scanner.nextLine();
           }
           if(answer.equalsIgnoreCase("yes"))
-
+        {
           // if user would like to change quantity asked for a new quantity 
           // new quantity checked against stock  
-
-          {
-           System.out.println("How much would you like?");
-            while (!scanner.hasNextInt()) 
+           System.out.println("How much would you like instead?");
+          while (!scanner.hasNextInt()) 
         {
           System.out.println("Please enter an integer");
           scanner.next();
         }
-           quantity = scanner.nextInt();
-           stockAvailable = stock(products,quantity,index);
-           if(stockAvailable)
+        
+        quantity = scanner.nextInt();
+
+          while(quantity <= 0 )
+        { 
+         System.out.println("Please enter a number bigger then 0.");
+          while (!scanner.hasNextInt()) 
+        {
+          System.out.println("Please enter an integer");
+          scanner.next();
+        }
+       
+        quantity = scanner.nextInt();
+        
+      }
+
+
+        stockAvailable = stock(products,quantity,index);
+        if(stockAvailable)
           {
            order.addItem(products[index], quantity);
           }
@@ -207,7 +223,8 @@ public class BakeryOrderingSystem{
           scanner.nextLine();
           }
         }
-          // after each product selection customer is asked if they would like to order anything else
+          
+         // customer is given the choice to order multiple items
           System.out.println("Would you like to order anything else?");
           response = scanner.nextLine();
           // input validation ensures only yes or no answers are taken
@@ -219,15 +236,13 @@ public class BakeryOrderingSystem{
         
      } while(response.equalsIgnoreCase("yes"));
     // do while repeats until customer would like to keep ordering 
-    //  product selection process will repeat itself in the same manner
+    
      if(order.isEmpty())
-    // once customer is finished with the order this method is called 
-    // checks to see if any valid products are added to the order
+    // order object is checked to see if there are no selected products
+    // ensures empty receipts are not printed
 
-    // if order is empty closing message displayed 
-    // no unnecessary receipt displayed
     {
-      System.out.println("Thank you for visting our bakery. Hope to see you soon.");
+      System.out.println("Thank you for visiting T's bakery. Hope to see you soon.");
     }
     
     else
@@ -241,24 +256,21 @@ public class BakeryOrderingSystem{
 
     private static boolean stock(Product[] products, int quantity, int index)
     {
-      // current stock retrieved from selcted Product object through it's getter method
       int currentStock = products[index].getStock();
-      // if statement compares requested quantity with current availability 
-      // determines if order can be fulfilled
+      
+      // if statement is used to check quantity requested is available
+      
       if(quantity <= currentStock)
-      // if sufficient availability is there remaining stock is calculated 
-      // requested quantity subtracted by available amount
-      { 
+      {// if item is available new stock levels are calculated
+       // and updated via the products setter method
+        
         int newStock = currentStock - quantity;
-        // Product objects stock attribute is updated using its setter method
-        // setter method uses the newStock variable as this contains newly calculated value
         products[index].setStock(newStock);
         return true;
-        // stock method will return true to indicate stock check was successful
+        // indicates stock was sufficient 
       }
       else
-      // if requested quantity exceeds current stock levels method will return false 
-      // stock level will not be modified 
+      // stock levels are insufficient and will not be modified 
       {
         return false;
       }

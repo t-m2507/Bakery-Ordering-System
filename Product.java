@@ -1,7 +1,7 @@
 // Product class is a blueprint for each product in the bakery 
-// Each instnance stores it's own 3 attributes name, price and stock
+// Each instance stores it's own 3 attributes name, price and stock
 public class Product {
-    // prtivate attributes used to demonstarte encapsulation 
+    // private attributes used to demonstrate encapsulation 
     // restricts direct access to the data throughout the program
     private String name;
     private double price;
@@ -36,7 +36,7 @@ public class Product {
     }
 
     // setter method allows stock levels to be updated 
-    // when a customer succesfully places an order 
+    // when a customer successfully places an order 
     // without accessing private variable 
     public void setStock(int newStock)
     { 

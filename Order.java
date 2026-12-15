@@ -5,17 +5,14 @@ import java.util.ArrayList;
 
 
 public class Order{
-    // used two dynamic array lists to store selected items and corresponding quantities 
-    // used ArrayLists as unlike arrays they don't have a fixed size 
-    // they can expand as the customer adds more items to their order
+    // ArrayLists are used instead of arrays they don't have a fixed size 
+    // order can expand as the customer adds more items to their order
     private ArrayList<Product> selectedProducts;
     private ArrayList<Integer> selectedQuantities;
-    // stores calculated total of customers order
     private double total;
 
     // constructor method initialises an order object whenever a customer begins an order 
     // Both ArrayLists are initially empty
-    // total is initialised to 0
     public Order()
     {
         this.selectedProducts = new ArrayList<>(); 
@@ -23,7 +20,7 @@ public class Order{
         this.total = 0;
     }
     
-    // Getter method provide access to selected products 
+    // Getter method provides access to selected products 
     // This allows other classes to retrieve the customer's selected products
     public ArrayList<Product> getSelectedProducts()
     {
@@ -38,7 +35,7 @@ public class Order{
 
     // Method adds the customers selected product and quantities to their respective ArrayLists
     // Both values are stored in corresponding indexes 
-    // Allows the program to associate each selected product to it's corresponding quantity
+    // Allows the program to associate each selected product to its corresponding quantity
     public void addItem(Product product, int quantity)
     {
        selectedProducts.add(product);
@@ -46,35 +43,30 @@ public class Order{
     }
 
     // calculates total for customer's order
-    // loop through the selcted products and calculates a subtotal for each  
+    // loop through the selected products and calculates a subtotal for each  
     public double calculateTotal()
     {
         // sets initial value of total to 0 at the start of the function
-        // if method is called multiple times total varibale is reset 
-        // previously caculated value will not be added to a new customer's order
+        // if method is called multiple times total variable is reset 
+        // previously calculated value will not be added to a new customer's order
         total = 0;
        for(int i =0; i < selectedProducts.size(); i++)
       {
-       // implemented the get() method to access specific elements in ArrayList
-       // using the same index corresponding product and quantity are retrieved 
+       // get method with same index used to retrieve corresponding product and quantity 
        Product product = selectedProducts.get(i);
        int quantity = selectedQuantities.get(i);
-       // getter method used to retrieve individual item prices
        double price = product.getPrice();
+
        // subtotal calculated by multiplying quantity and item price 
        // value of each subtotal is added to the running total
        double subtotal = quantity * price;
        total += subtotal;
       }
-
-      // returns final calculated total when method is called
       return total;
     }
 
     // method checks if ArrayList of selectedProducts is empty 
-    // if empty returns true 
-    // else returns false
-    // method helps avoid printing unnecesarry receipts 
+    // method helps avoid printing unnecessary receipts 
     public boolean isEmpty()
     {
         return selectedProducts.isEmpty();
@@ -91,7 +83,7 @@ public class Order{
       System.out.println("----- T's Bakery Receipt -----");
       System.out.println(" ");
 
-      // iterates through the selcted products 
+      // iterates through the selected products 
       // to display each item with corresponding quantity and subtotal
       for(int i =0; i < selectedProducts.size(); i++)
       {

@@ -62,7 +62,7 @@ public class BakeryTest{
    // checks calling calculateTotal twice does not add same items twice
     private static void testCalculateTotal()
     {
-        Product testProduct = new Product("bananna bread", 3.50,20);
+        Product testProduct = new Product("banana bread", 3.50,20);
         Order testOrder = new Order();
         testOrder.addItem(testProduct, 2);
         check("Correct total", testOrder.calculateTotal() == 7.00);
